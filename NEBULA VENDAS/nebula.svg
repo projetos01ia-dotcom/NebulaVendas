@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 256" fill="none">
+  <style>
+    #login { display:none }
+    #login:target, .login-emblem #login, .dashboard-emblem #login { display:inline }
+    .still-star { display:none }
+    #ribbon stop:nth-child(1), #edge stop:first-child {stop-color:color-mix(in srgb,var(--pigment,#10b981) 44%,#071923)}
+    #ribbon stop:nth-child(2), #orbit stop:first-child {stop-color:var(--pigment,#10b981)}
+    #ribbon stop:nth-child(3), #orbit stop:nth-child(2) {stop-color:color-mix(in srgb,var(--pigment,#10b981) 42%,white)}
+    #ribbon stop:last-child {stop-color:color-mix(in srgb,var(--pigment,#10b981) 14%,white)}
+    #edge stop:last-child,#halo stop {stop-color:var(--pigment,#10b981)}
+    #orbit stop:last-child,#edge stop:nth-child(2) {stop-color:color-mix(in srgb,var(--pigment,#10b981) 53%,#ac9ecf)}
+    @media(prefers-reduced-motion:no-preference) {
+      .moving-star use {animation:stellar-pulse 3.7s ease-in-out infinite alternate}
+      #login > g:nth-child(even) use {animation-delay:-2s}
+      @keyframes stellar-pulse {from {opacity:.53} to {opacity:.99}}
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .moving-star, .arrow-glint { display:none }
+      .still-star { display:inline }
+    }
+  </style>
+  <defs>
+    <clipPath id="arrow-face-clip"><use href="#arrow-face"/></clipPath>
+    <radialGradient id="arrow-light">
+      <stop stop-color="#fff" stop-opacity=".52"/>
+      <stop offset=".35" stop-color="#fff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spark">
+      <stop stop-color="#fffdf4"/><stop offset=".13" stop-color="#eafff9" stop-opacity=".94"/>
+      <stop offset=".29" stop-color="#9bd6c9" stop-opacity=".42"/><stop offset=".58" stop-color="#9bb8d8" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#83a7cd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orbit" x1="45" y1="72" x2="250" y2="205" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#23d7a4"/><stop offset=".48" stop-color="#dbffdd"/><stop offset="1" stop-color="#9c72dc"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="92" y1="188" x2="213" y2="43" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#085e58"/><stop offset=".38" stop-color="#45d3ad"/><stop offset=".68" stop-color="#c3f7da"/><stop offset="1" stop-color="#f0ffe3"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="90" y1="180" x2="235" y2="73" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14564e"/><stop offset=".46" stop-color="#9877bb"/><stop offset="1" stop-color="#227f6a"/>
+    </linearGradient>
+    <radialGradient id="halo"><stop stop-color="#64edb1" stop-opacity=".18"/><stop offset="1" stop-color="#64edb1" stop-opacity="0"/></radialGradient>
+    <g id="star">
+      <circle r="8.4" fill="url(#spark)"/>
+      <g transform="rotate(17)" fill="#e9fff9">
+        <ellipse rx=".39" ry="5.5" opacity=".6"/><ellipse rx="4.1" ry=".29" opacity=".54"/>
+      </g>
+      <circle r="1.22" fill="#fffef4"/>
+    </g>
+  </defs>
+  <ellipse cx="159" cy="126" rx="130" ry="120" fill="url(#halo)"/>
+  <g stroke="url(#orbit)" stroke-width="1.2">
+    <ellipse cx="158" cy="129" rx="115" ry="55" transform="rotate(-31 158 129)" opacity=".86"/>
+    <ellipse cx="158" cy="129" rx="90" ry="82" transform="rotate(28 158 129)" opacity=".32"/>
+    <ellipse cx="158" cy="129" rx="110" ry="59" transform="rotate(49 158 129)" opacity=".65"/>
+    <ellipse cx="158" cy="129" rx="105" ry="62" transform="rotate(-64 158 129)" opacity=".43"/>
+  </g>
+  <path id="arrow" d="M55 211 113 103Q123 84 137 100L164 131Q170 138 177 128L211 80 194 77Q190 76 194 73L253 43Q258 41 257 47L245 109Q244 114 241 110L230 96 187 160Q174 179 159 162L132 131Q126 123 120 132Z" fill="url(#edge)" transform="translate(0 8)"/>
+  <path id="arrow-face" d="M55 211 113 103Q123 84 137 100L164 131Q170 138 177 128L211 80 194 77Q190 76 194 73L253 43Q258 41 257 47L245 109Q244 114 241 110L230 96 187 160Q174 179 159 162L132 131Q126 123 120 132Z" fill="url(#ribbon)" stroke="#c6ffdd" stroke-opacity=".38"/>
+  <g class="arrow-glint" clip-path="url(#arrow-face-clip)" pointer-events="none" aria-hidden="true">
+    <ellipse rx="20" ry="14" fill="url(#arrow-light)">
+      <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" calcMode="linear"
+        keyPoints="0;1;1" keyTimes="0;.76;1"
+        path="M41 230 C65 198 101 141 115 120 S132 114 145 129 S164 153 172 152 S188 134 201 116 S244 57 274 23"/>
+    </ellipse>
+  </g>
+  <g fill="#c5ffe7"><circle cx="57" cy="101" r="2"/><circle cx="262" cy="136" r="1.5"/><circle cx="190" cy="216" r="2"/><circle cx="132" cy="43" r="1.5"/><circle cx="83" cy="60" r="1.1"/></g>
+  <circle cx="214" cy="201" r="2.4" fill="#dbc1f6"/>
+  <g id="login">
+    <g transform="rotate(-31 158 129)">
+      <use class="still-star" href="#star" x="273" y="129"/>
+      <g class="moving-star"><use href="#star"/>
+        <animateMotion dur="13s" begin="0s" repeatCount="indefinite" path="M273 129 A115 55 0 1 1 43 129 A115 55 0 1 1 273 129 Z"/>
+      </g>
+    </g>
+    <g transform="rotate(28 158 129)">
+      <use class="still-star" href="#star" x="68" y="129"/>
+      <g class="moving-star"><use href="#star" transform="scale(.78)"/>
+        <animateMotion dur="17s" begin="-2.3s" repeatCount="indefinite" path="M68 129 A90 82 0 1 0 248 129 A90 82 0 1 0 68 129 Z"/>
+      </g>
+    </g>
+    <g transform="rotate(49 158 129)">
+      <use class="still-star" href="#star" x="268" y="129"/>
+      <g class="moving-star"><use href="#star" transform="scale(1.08)"/>
+        <animateMotion dur="21s" begin="-1.8s" repeatCount="indefinite" path="M268 129 A110 59 0 1 1 48 129 A110 59 0 1 1 268 129 Z"/>
+      </g>
+    </g>
+    <g transform="rotate(-64 158 129)">
+      <use class="still-star" href="#star" x="53" y="129"/>
+      <g class="moving-star"><use href="#star" transform="scale(.66)"/>
+        <animateMotion dur="15s" begin="-0.7s" repeatCount="indefinite" path="M53 129 A105 62 0 1 0 263 129 A105 62 0 1 0 53 129 Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

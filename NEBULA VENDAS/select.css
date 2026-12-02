@@ -1,0 +1,58 @@
+/* The native control keeps the form value, keyboard navigation and validation. */
+select {
+  --menu-ink: var(--text, var(--ink));
+  --menu-accent: var(--pigment, var(--tint));
+  --menu-paper: color-mix(in srgb, var(--surface, var(--panel)), var(--base, var(--bg)) 20%);
+  --menu-selected: color-mix(in srgb, var(--menu-accent) 18%, var(--menu-paper));
+  min-width: 0;
+}
+select option, select optgroup {
+  color: var(--menu-ink);
+  background-color: var(--menu-paper);
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  select:not([multiple]):not([size]), select:not([multiple]):not([size])::picker(select) {
+    appearance: base-select;
+  }
+  select::picker(select) {
+    margin-block: 4px;
+    padding: 5px;
+    max-height: min(22rem, 48dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid color-mix(in srgb, var(--menu-accent) 32%, var(--line));
+    border-radius: 10px;
+    background: var(--menu-paper);
+    color: var(--menu-ink);
+    font: inherit;
+    box-shadow: 0 8px 24px #0002;
+    scrollbar-width: thin;
+  }
+  select::picker-icon {
+    color: color-mix(in srgb, var(--menu-accent) 45%, var(--menu-ink));
+  }
+  select:open::picker-icon { rotate: 180deg }
+  select option {
+    padding: .55em .7em;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+    font-weight: normal;
+  }
+  select optgroup::before {
+    padding: .6em .7em .3em;
+    color: var(--muted);
+    font-weight: 650;
+  }
+  select optgroup option { padding-inline-start: 1.3em }
+  select option:checked { background: var(--menu-selected); font-weight: 600 }
+  select option:is(:hover, :focus-visible):enabled {
+    background: color-mix(in srgb, var(--menu-accent) 12%, var(--menu-paper));
+    outline: 1px solid color-mix(in srgb, var(--menu-accent) 60%, var(--menu-ink));
+    outline-offset: -1px;
+  }
+  select option:disabled { color: var(--muted) }
+  @media (prefers-reduced-motion: no-preference) {
+    select::picker-icon { transition: rotate .15s ease }
+  }
+}

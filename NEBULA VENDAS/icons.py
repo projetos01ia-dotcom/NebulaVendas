@@ -1,0 +1,32 @@
+"""Ícones de traço para a interface. A cor é herdada da paleta ativa."""
+PATHS = {
+    "inicio":"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+    "estoque":"m3 7 9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10",
+    "fornecedores":"M2 6h12v11H2z M14 10h4l4 4v3h-8 M7 19a2 2 0 1 0-4 0 2 2 0 0 0 4 0 M20 19a2 2 0 1 0-4 0 2 2 0 0 0 4 0",
+    "referencias":"M5 3h13a1 1 0 0 1 1 1v17H6a3 3 0 0 1-3-3V6a3 3 0 0 1 2-3z M3 18q0-2 3-2h13 M8 7h7 M8 10h5",
+    "lotes":"M8 4H5v17h14V4h-3 M9 2h6v4H9z M8 11h8 M8 15h6",
+    "produtos":"m3 8 7-6h10v10l-8 9-9-9z M16 6h1v1h-1z",
+    "auxiliares":"M3 6h6m4 0h8 M3 12h10m4 0h4 M3 18h3m4 0h11 M9 4v4 M15 10v4 M8 16v4",
+    "relatorios":"M3 3v18h19 M7 17v-5 M12 17V9 M17 17V5",
+    "criar_relatorios":"M4 2h10l5 5v4 M14 2v5h5 M4 2v19h8 M14 17h8 M18 13v8",
+    "administracao":"M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 11l3 3 5-6",
+    "pedidos":"M5 3h14v18l-3-2-4 2-4-2-3 2z M8 8h8 M8 12h6",
+    "financeiro":"M3 7l9-5 9 5z M5 20h14 M7 9v8 M12 9v8 M17 9v8",
+    "receber":"M4 13v7h16v-7 M12 3v12 M7 10l5 5 5-5",
+    "pagar":"M3 5h18v14H3z M3 9h18 M6 15h4",
+    "ecommerce":"M3 10l2-6h14l2 6 M3 10q2 4 5 0 2 4 4 0 2 4 4 0 3 4 5 0 M5 13v7h14v-7",
+    "meusite":"M12 2a10 10 0 1 0 .1 0 M2 12h20 M12 2c-6 6-6 14 0 20 6-6 6-14 0-20",
+    "siteconfig":"M3 6h18 M3 12h18 M3 18h18 M8 3v6 M16 9v6 M9 15v6",
+    "vitrine":"M3 4h18v15H3z M3 9h18 M10 9v10",
+    "vendas":"M3 5h3l3 11h10l3-8H7 M10 20h1 M18 20h1",
+    "loja":"M3 10l2-6h14l2 6 M4 11v9h16v-9 M3 10q2 5 6 0 3 5 6 0 4 5 6 0",
+    "clientes":"M15 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21v-2a7 7 0 0 1 14 0v2",
+    "dados":"M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0 M3 6v12c0 4 18 4 18 0V6 M3 12c0 4 18 4 18 0",
+    "logs":"M5 3h14v18H5z M8 7h8 M8 12h8 M8 17h5",
+    "usuarios":"M15 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M3 21v-2a7 7 0 0 1 14 0v2 M17 5q5 2 2 6 M19 15q3 1 3 5",
+    "notices":"M4 17h16l-2-4V9a6 6 0 0 0-12 0v4z M10 20q2 3 4 0",
+    "chat":"M3 4h18v13H9l-6 4z M7 9h10 M7 12h6",
+    "open":"M9 5l7 7-7 7",
+}
+def icon(key):
+    return f'<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="{PATHS[key]}"/></svg>'

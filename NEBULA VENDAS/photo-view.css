@@ -1,0 +1,9 @@
+img:is([src^="/catalogo-foto?"],[src^="/loja-foto?"],[src^="/vitrine-foto?"],[src^="/imagem?"],[src^="/site-imagem?id="],[src^="/site-imagem?tipo=geral"]) {cursor:zoom-in}
+dialog.photo-viewer {
+  inset:0; margin:auto; width:fit-content; max-width:94vw; max-height:94dvh;
+  padding:.8rem; border:1px solid var(--line,#65717b); border-radius:1rem;
+  background:var(--card,#192027); color:var(--text,#fff);
+}
+.photo-viewer[open] {display:grid; gap:.7rem; justify-items:end}
+.photo-viewer::backdrop {background:rgb(5 9 15 / 78%)}
+dialog.photo-viewer img {display:block; width:auto; height:auto; max-width:86vw; max-height:76dvh; object-fit:contain; border-radius:.45rem; cursor:default}
